@@ -137,7 +137,7 @@ export default function Home() {
           transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
         >
           <Image
-            src="/assets/reference/card-stack-reference.png"
+            src="/assets/reference/card-stack-cutout.png"
             alt="Werewolf role cards: Body Guard, Villager, Seer, Old Man, Hunter"
             width={1950}
             height={691}

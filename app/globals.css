@@ -15,6 +15,7 @@
   --coin: #f5b335;
   --action: #9eff38;
   --icon: #d5d5d5;
+  --site-max-width: 1440px;
 }
 
 * {
@@ -30,7 +31,8 @@ body {
 }
 
 body {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   color: var(--white);
   font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 }
@@ -49,14 +51,15 @@ button {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  place-items: center;
+  align-items: start;
+  justify-items: center;
   background: var(--bg);
 }
 
 .stage {
   position: relative;
-  width: min(100vw, calc(100vh * 1950 / 1270));
-  height: min(100vh, calc(100vw * 1270 / 1950));
+  width: min(100vw, var(--site-max-width), calc(100svh * 1950 / 1270));
+  max-width: var(--site-max-width);
   aspect-ratio: 1950 / 1270;
   overflow: hidden;
   background:
@@ -114,7 +117,7 @@ button {
 
 .cards-right-line {
   left: 87.58%;
-  top: 41.65%;
+  top: 41.57%;
 }
 
 .hero-separator {
@@ -262,18 +265,20 @@ h1 {
   top: 32.52%;
   display: flex;
   align-items: center;
-  gap: 0.93cqw;
+  gap: 2.1cqw;
 }
 
 .currency {
+  position: relative;
   height: 3.34cqw;
   min-height: 40px;
-  width: 13.25cqw;
+  width: 12.2cqw;
   display: grid;
-  grid-template-columns: 2.32cqw 1fr 2.44cqw;
+  grid-template-columns: 2.32cqw 1fr;
   align-items: center;
   gap: 0.58cqw;
   padding-left: 0.62cqw;
+  padding-right: 1.42cqw;
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.86);
   background: #202126;
@@ -312,12 +317,15 @@ h1 {
 }
 
 .currency button {
+  position: absolute;
+  top: 50%;
+  right: -0.94cqw;
   display: grid;
   place-items: center;
   color: var(--action);
   background: transparent;
   padding: 0;
-  transform: translateX(0.13cqw);
+  transform: translateY(-50%);
   filter: drop-shadow(0 4px 8px rgba(158, 255, 56, 0.16));
   transition:
     transform 260ms ease,
@@ -325,7 +333,7 @@ h1 {
 }
 
 .currency:hover button {
-  transform: translateX(0.13cqw) scale(1.08) rotate(90deg);
+  transform: translateY(-50%) scale(1.08) rotate(90deg);
   filter: drop-shadow(0 5px 12px rgba(158, 255, 56, 0.26));
 }
 
@@ -420,7 +428,9 @@ h1 {
   width: 100%;
   height: 54.41%;
   overflow: visible;
-  filter: drop-shadow(0 -5px 15px rgba(0, 0, 0, 0.18));
+  filter:
+    drop-shadow(0 -5px 15px rgba(0, 0, 0, 0.14))
+    drop-shadow(0 24px 30px rgba(0, 0, 0, 0.18));
 }
 
 .card-stack-reference > img {
@@ -538,21 +548,6 @@ h1 {
   transform: rotate(12deg) translateY(-0.42cqw) scale(1.02);
 }
 
-@media (max-aspect-ratio: 1950 / 1270) {
-  .stage {
-    width: 100vw;
-    height: calc(100vw * 1270 / 1950);
-  }
-}
-
-@media (min-aspect-ratio: 1950 / 1270) {
-  .stage {
-    width: calc(100vh * 1950 / 1270);
-    height: 100vh;
-    height: 100svh;
-  }
-}
-
 @media (max-width: 900px), (max-aspect-ratio: 4 / 5) {
   body {
     overflow: hidden;
@@ -564,6 +559,7 @@ h1 {
 
   .stage {
     width: 100vw;
+    max-width: none;
     height: 100vh;
     height: 100svh;
     aspect-ratio: auto;
@@ -660,9 +656,14 @@ h1 {
   }
 
   .currency {
-    grid-template-columns: 36px 1fr 40px;
+    grid-template-columns: 36px 1fr;
     gap: 10px;
     padding-left: 10px;
+    padding-right: 28px;
+  }
+
+  .currency button {
+    right: -13px;
   }
 
   .currency span:not(.coin),
@@ -771,26 +772,6 @@ h1 {
     top: 48.6%;
     width: 250%;
     height: 51.4%;
-  }
-}
-
-@media (max-height: 680px) and (orientation: landscape) {
-  .stage {
-    width: 100vw;
-    height: 100vh;
-    height: 100svh;
-  }
-
-  h1 {
-    top: 1.2%;
-  }
-
-  .support-copy {
-    top: 33.5%;
-  }
-
-  .toolbar {
-    top: 33%;
   }
 }
 
